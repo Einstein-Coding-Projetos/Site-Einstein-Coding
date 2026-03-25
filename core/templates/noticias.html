@@ -7,20 +7,34 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&family=Teko:wght@300;400;600&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/noticias.css' %}">
     <link rel="shortcut icon" type="image/x-icon" href="{% static 'imgs/HJE2.ico' %}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
-<body>
+<body class="section-navy">
 
     <style>
-        #mobile-header-overlay { display: none !important; }
-        #desktop-original-header { display: grid !important; } 
-        #mobile-spacer { display: none; height: 80px; }
+            .noticias-header {
+                padding: 30px !important;
+                margin-top: 60px !important; /* Ajusta a distância do topo */
+            }
+
+            .noticias-header h2 {
+                font-size: 35px !important;
+                color: white !important;
+            }
+
+            .noticias-header p {
+                font-size: 18px !important; 
+                max-width: 700px !important;
+                margin: 0 auto !important;
+                display: block !important;
+            }
 
         /* REGRAS APENAS PARA CELULAR (Mobile < 950px) */
         @media screen and (max-width: 950px) {
@@ -108,15 +122,20 @@
         }
     </style>
 
+    <!-- MOBILE HEADER -->
     <div id="mobile-header-overlay">
         <div class="mob-top">
             <a href="/" class="mob-logo">
-                <img src="{% static 'imgs/HJE.png' %}" alt="HJE Logo">
-                </a>
-            <button class="mob-btn" onclick="this.classList.toggle('active'); document.getElementById('mobMenuOverlay').classList.toggle('open');">
+                <img src="{% static 'imgs/logoHJEclaro.png' %}" alt="Logo HJE">
+                <span>HJE</span>
+            </a>
+
+            <button class="mob-btn"
+            onclick="this.classList.toggle('active'); document.getElementById('mobMenuOverlay').classList.toggle('open');">
                 <span></span><span></span><span></span>
             </button>
         </div>
+
         <nav class="mob-links" id="mobMenuOverlay">
             <a href="/">Início</a>
             <a href="/sobre-nos/">Sobre nós</a>
@@ -128,23 +147,30 @@
             <a href="/gestao/">Gestão</a>
         </nav>
     </div>
+
     <div id="mobile-spacer"></div>
 
     <header id="desktop-original-header" class="navbar">
+
         <nav class="navbar-links left">
-            <a href="/codigo-social/">Código Social</a>
-            <a href="{% url 'home' %}">Healthtech Júnior Einstein</a>
+            <a href="/sobre-nos/">Quem somos</a>
+            <a href="/projetos/">Projetos</a>
+            <a href="/servicos/">Serviços</a>
         </nav>
 
         <div class="navbar-center">
-            <a href="#top" class="brand">NOTÍCIAS<br>HJE</a>
+            <a href="/" class="brand">
+                HEALTHTECH JÚNIOR<br>EINSTEIN
+            </a>
         </div>
 
         <nav class="navbar-links right">
-            <a href="/projetos/">Nossos Projetos</a>
+            <a href="/codigo-social/">Código Social</a>
+            <a href="/noticias/">Notícias</a>
             <a href="/gestao/">Gestão</a>
             <a href="/loja/">Loja</a>
         </nav>
+
     </header>
 
     <section class="noticias-header">
@@ -196,27 +222,18 @@
     </section>
     
 
-    <footer class="footer">
+    <footer class="footer" style="padding:28px 16px; text-align:center;">
         <p>© 2026 Healthtech Júnior Einstein | Todos direitos reservados</p>
-    
         <div class="social-links">
-            <a href="https://www.instagram.com/healthtechjr.einstein/" target="_blank" aria-label="Instagram">
-                <img src="{% static 'imgs/instagram.svg' %}" alt="Instagram">
-            </a>
-    
-            <a href="https://www.linkedin.com/company/einsteincoding/posts/?feedView=all" target="_blank" aria-label="LinkedIn">
-                <img src="{% static 'imgs/linkedin.svg' %}" alt="LinkedIn">
-            </a>
-
+            <a href="https://www.instagram.com/healthtechjr.einstein/" target="_blank"><img src="{% static 'imgs/instagram.svg' %}" alt="Instagram"></a>
+            <a href="https://www.linkedin.com/company/einsteincoding/" target="_blank"><img src="{% static 'imgs/linkedin.svg' %}" alt="LinkedIn"></a>
             <a href="https://github.com/Einstein-Coding-Projetos" target="_blank" aria-label="GitHub">
                 <img src="{% static 'imgs/github.svg' %}" alt="GitHub" style="filter: brightness(0) invert(1);"> 
             </a>
-            
         </div>
-
         <p>Endereço: Av. Prof. Francisco Morato, 4293 - Butantã, São Paulo - SP, 05521-100</p>
             <p>Email: einstein.coding@outlook.com</p>
-    </footer>
+    </footer>    
     
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>

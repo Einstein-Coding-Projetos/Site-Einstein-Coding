@@ -7,155 +7,242 @@
     <title>Nossos Serviços - HJE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&family=Teko:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="shortcut icon" type="image/x-icon" href="{% static 'imgs/HJE2.ico' %}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
-    <style>
-        #mobile-header-overlay { display: none !important; }
-        #desktop-original-header { display: grid !important; } 
-        #mobile-spacer { display: none; height: 80px; }
+<body class="page-black">
 
-        /* REGRAS APENAS PARA CELULAR (Mobile < 950px) */
-        @media screen and (max-width: 950px) {
-            /* 1. Esconde Header Desktop */
-            #desktop-original-header { display: none !important; }
-            
-            /* 2. Header Mobile (Estilo Vidro) */
-            #mobile-header-overlay { 
-                display: flex !important; flex-direction: column; width: 100%;
-                position: fixed; top: 0; left: 0; z-index: 9999999;
-                
-                /* Fundo transparente (vidro) - IGUAL ÀS CAIXAS */
-                background: rgba(255, 255, 255, 0.05) !important; 
-                backdrop-filter: blur(15px) !important;
-                -webkit-backdrop-filter: blur(15px);
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-                box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            }
-            #mobile-spacer { display: block; }
+<style>
+    /* ══════════════════════════════════════════
+       ESTILOS DA PÁGINA — SERVIÇOS
+    ══════════════════════════════════════════ */
+    .hero-servicos {
+        height: 52vh; min-height: 320px;
+        display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        position: relative; overflow: hidden;
+    }
+    .hero-servicos::before { content: ''; position: absolute; width: 550px; height: 550px; background: radial-gradient(circle, rgba(0,74,173,0.22) 0%, transparent 70%); bottom: -120px; left: -80px; pointer-events: none; }
+    .hero-servicos::after { content: ''; position: absolute; width: 350px; height: 350px; background: radial-gradient(circle, rgba(100,160,255,0.12) 0%, transparent 70%); top: 20px; right: 60px; pointer-events: none; }
+    .hero-servicos h1 { font-family: 'Teko', sans-serif; font-size: 88px; font-weight: 600; line-height: 0.9; text-transform: uppercase; letter-spacing: 3px; position: relative; z-index: 1; color: #fff; }
+    .hero-servicos p { font-size: 18px; margin-top: 14px; opacity: 0.7; letter-spacing: 5px; text-transform: uppercase; position: relative; z-index: 1; color: #fff; }
+    .hero-divider { width: 80px; height: 3px; background: #636ce6; border-radius: 2px; margin: 16px auto 0; position: relative; z-index: 1; }
+    .serv-wrapper { max-width: 1100px; margin: 0 auto; padding: 60px 40px; }
+    .servicos-intro { text-align: center; margin-bottom: 56px; }
+    .servicos-intro .eyebrow, .como-funciona .eyebrow, .contato-cta .eyebrow { font-family: 'Teko', sans-serif; font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: #7ba7ff; display: block; margin-bottom: 10px; }
+    .servicos-intro h2 { font-family: 'Teko', sans-serif; font-size: 48px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; }
+    .servicos-intro p { font-size: 18px; line-height: 1.7; opacity: 0.85; max-width: 700px; margin: 0 auto; }
+    .servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 56px; }
+    .servico-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+    .servicos-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /* 4 cards lado a lado */
+        gap: 16px;
+        margin-top: 40px;
+    }
+    .servico-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 16px;
 
-            /* 3. Ajustes Gerais de Layout Mobile (Margens e Colunas) */
-            .about, .home-section, .card, .news-card, .project-card, .glass, 
-            .noticias-header, .news-detail, .projetos-grid, .gestao-card, section, 
-            .produtos-a-venda, .latest-news, .noticias-container, .contribuicao {
-                padding: 25px 20px !important;
-                margin-left: 0 !important; margin-right: 0 !important;
-                width: auto !important; max-width: 100% !important;
-                box-sizing: border-box !important;
-            }
+        padding: 22px 18px; /* antes era 34px 28px */
 
-            /* Força colunas únicas nas grids */
-            .cards-grid, .news-grid, .projects-grid, .product-grid, 
-            .about-columns, .lista-noticias, .contribuicao-columns {
-                display: flex !important; flex-direction: column !important; gap: 25px !important;
-                width: 100% !important; padding: 0 !important;
-            }
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        position: relative;
+        overflow: hidden;
 
-            /* Ajustes Específicos para centralizar cards */
-            .card-noticia, .news-card, .project-card, .caixa-de-compras {
-                width: 90% !important; margin: 0 auto !important;
-            }
-            
-            /* Ajuste de Filtro de Notícias */
-            .noticias-header { text-align: center !important; width: 92% !important; margin: 0 auto !important; }
-            .noticias-filtro { width: 100% !important; display: flex !important; flex-direction: column !important; gap: 10px !important; }
-            .noticias-filtro input, .noticias-filtro select, .noticias-filtro button { width: 100% !important; margin: 0 !important; }
+        text-align: center; 
+    }
+    .servico-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px; /* mais sutil */
+        background: linear-gradient(90deg, #004aad, #6ab0ff);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .servico-card:hover {
+        transform: translateY(-4px); /* antes -7px */
+        box-shadow: 0 12px 25px rgba(0,74,173,0.18);
+        border-color: rgba(0,74,173,0.35);
+    }
+    .servico-card:hover::after {
+        opacity: 1;
+    }
+    .servico-card h3 {
+        font-family: 'Teko', sans-serif;
+        font-size: 20px; /* antes 26px */
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        color: #fff;
+        line-height: 1.2;
+    }
+    .servico-card p {
+        font-size: 13.5px; /* antes 15.5px */
+        line-height: 1.5;
+        opacity: 0.8;
+        color: rgba(255,255,255,0.8);
+    }
+    .como-funciona { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); border-radius: 24px; padding: 48px 52px; margin-bottom: 48px; }
+    .como-funciona h2 { font-family: 'Teko', sans-serif; font-size: 42px; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 36px; }
+    .steps-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .step { text-align: center; }
+    .step-num { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #004aad, #6ab0ff); display: flex; align-items: center; justify-content: center; font-family: 'Teko', sans-serif; font-size: 24px; font-weight: 600; color: #fff; margin: 0 auto 14px; }
+    .step h4 { font-family: 'Teko', sans-serif; font-size: 20px; font-weight: 500; letter-spacing: 0.5px; margin-bottom: 7px; color: #fff; }
+    .step p { font-size: 14.5px; line-height: 1.6; opacity: 0.78; }
+    .contato-cta { text-align: center; background: linear-gradient(135deg, rgba(0,74,173,0.18), rgba(106,176,255,0.1)); border: 1px solid rgba(0,74,173,0.3); border-radius: 24px; padding: 60px 40px; position: relative; overflow: hidden; }
+    .contato-cta h2 { font-family: 'Teko', sans-serif; font-size: 52px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .contato-cta p { font-size: 18px; line-height: 1.7; opacity: 0.85; max-width: 600px; margin: 0 auto 36px; }
+    .btn-email { display: inline-flex; align-items: center; gap: 10px; background-color: #1d27b4; color: #fff; padding: 16px 40px; border-radius: 14px; text-decoration: none; font-family: 'Teko', sans-serif; font-size: 22px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 500; transition: opacity 0.2s, transform 0.25s; box-shadow: 0 8px 30px rgba(0,74,173,0.4); }
+    .btn-email:hover { opacity: 0.9; transform: translateY(-3px); }
+    .contato-sub { margin-top: 20px; font-size: 15px; opacity: 0.6; letter-spacing: 0.5px; }
+    .contato-redes { display: flex; justify-content: center; gap: 32px; margin-top: 36px; }
+    .rede-item { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: rgba(255,255,255,0.6); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; font-family: 'Teko', sans-serif; transition: color 0.2s, transform 0.2s; }
+    .rede-item:hover { color: #fff; transform: translateY(-3px); }
+    .rede-item img { width: 28px; height: 28px; opacity: 0.7; transition: opacity 0.2s; }
+    .rede-item:hover img { opacity: 1; }
 
-            /* Ajuste de Fontes */
-            h1, .hero h1 { font-size: 3.2rem !important; line-height: 1.1; } 
-            h2 { font-size: 2.2rem !important; }
+    @media (max-width: 900px) {
+        .servicos-grid, .steps-row { grid-template-columns: 1fr; }
+        .serv-wrapper { padding: 40px 20px; }
+        .como-funciona { padding: 32px 24px; }
+        .hero-servicos h1 { font-size: 56px; }
+    }
+    @media (max-width: 600px) {
+        .contato-cta { padding: 40px 20px; }
+        .contato-cta h2 { font-size: 38px; }
+    }
+</style>
 
-            /* 4. Estilos do Topo Mobile */
-            .mob-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 25px; height: 80px; }
-            
-            /* LOGO SEM TEXTO */
-            .mob-logo { 
-                display: flex; align-items: center; 
-                gap: 1px; /* Gap ajustado */
-                text-decoration: none; 
-            }
-            
-            .mob-logo img { 
-                height: 65px; /* Tamanho ajustado */
-                width: auto; 
-                filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3)); 
-            }
+<!-- MOBILE HEADER -->
+<div id="mobile-header-overlay">
+    <div class="mob-top">
+        <a href="/" class="mob-logo">
+            <img src="{% static 'imgs/logoHJEclaro.png' %}" alt="Logo HJE">
+            <span>HJE</span>
+        </a>
 
-            .mob-btn { width: 30px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; background: none; border: none; padding: 0; cursor: pointer; }
-            .mob-btn span { display: block; width: 100%; height: 3px; background: #fff; border-radius: 4px; transition: 0.3s; }
-            
-            /* Menu Aberto (Gaveta) */
-            .mob-links { 
-                background: rgba(255, 255, 255, 0.05); /* Fundo vidro */
-                backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-                width: 100%; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; 
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-            .mob-links.open { max-height: 100vh; overflow-y: auto; }
-            .mob-links a { padding: 20px 0; text-align: center; color: #fff; display: block; font-family: 'Teko', sans-serif; font-size: 24px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
-            
-            /* Animação do X */
-            .mob-btn.active span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); } 
-            .mob-btn.active span:nth-child(2) { opacity: 0; } 
-            .mob-btn.active span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
-        }
-    </style>
-
-    <div id="mobile-header-overlay">
-        <div class="mob-top">
-            <a href="/" class="mob-logo">
-                <img src="{% static 'imgs/HJE.png' %}" alt="HJE Logo">
-                </a>
-            <button class="mob-btn" onclick="this.classList.toggle('active'); document.getElementById('mobMenuOverlay').classList.toggle('open');">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-        <nav class="mob-links" id="mobMenuOverlay">
-            <a href="/">Início</a>
-            <a href="/sobre-nos/">Sobre nós</a>
-            <a href="/projetos/">Nossos Projetos</a>
-            <a href="/servicos/">Nossos Serviços</a>
-            <a href="/codigo-social/">Código Social</a>
-            <a href="/noticias/">Notícias</a>
-            <a href="/loja/">Loja</a>
-            <a href="/gestao/">Gestão</a>
-        </nav>
+        <button class="mob-btn"
+        onclick="this.classList.toggle('active'); document.getElementById('mobMenuOverlay').classList.toggle('open');">
+            <span></span><span></span><span></span>
+        </button>
     </div>
-    <div id="mobile-spacer"></div>
+
+    <nav class="mob-links" id="mobMenuOverlay">
+        <a href="/">Início</a>
+        <a href="/sobre-nos/">Sobre nós</a>
+        <a href="/projetos/">Nossos Projetos</a>
+        <a href="/servicos/">Nossos Serviços</a>
+        <a href="/codigo-social/">Código Social</a>
+        <a href="/noticias/">Notícias</a>
+        <a href="/loja/">Loja</a>
+        <a href="/gestao/">Gestão</a>
+    </nav>
+</div>
+
+<div id="mobile-spacer"></div>
 
     <header id="desktop-original-header" class="navbar">
-        <nav class="navbar-links left"><a href="/sobre-nos/">Sobre nós</a><a href="/projetos/">Nossos Projetos</a><a href="/servicos/" class="active">Nossos Serviços</a></nav>
-        <div class="navbar-center"><a href="/" class="brand">HEALTHTECH JÚNIOR<br>EINSTEIN</a></div>
-        <nav class="navbar-links right"><a href="/codigo-social/">Código Social</a><a href="/noticias/">Notícias</a><a href="/gestao/">Gestão</a></nav>
+
+        <nav class="navbar-links left">
+            <a href="/sobre-nos/">Quem somos</a>
+            <a href="/projetos/">Projetos</a>
+            <a href="/servicos/">Serviços</a>
+        </nav>
+
+        <div class="navbar-center">
+            <a href="/" class="brand">
+                HEALTHTECH JÚNIOR<br>EINSTEIN
+            </a>
+        </div>
+
+        <nav class="navbar-links right">
+            <a href="/codigo-social/">Código Social</a>
+            <a href="/noticias/">Notícias</a>
+            <a href="/gestao/">Gestão</a>
+            <a href="/loja/">Loja</a>
+        </nav>
+
     </header>
+<div class="navbar-servicos-spacer"></div>
 
-    <section class="hero" style="height: 50vh;"><h1>Parcerias e Serviços</h1><p>Conecte-se com a inovação</p></section>
+<!-- Hero -->
+<section class="hero-servicos">
+    <h1 data-aos="fade-up">Parcerias &amp; Serviços</h1>
+    <div class="hero-divider" data-aos="fade-up" data-aos-delay="100"></div>
+    <p data-aos="fade-up" data-aos-delay="200">Conecte-se com a inovação</p>
+</section>
 
-    <section class="about" style="text-align: center; min-height: 300px;">
-        <h2 data-aos="fade-in">Fale Conosco</h2>
-        <p class="intro-text" style="max-width: 800px; margin: 40px auto;" data-aos="fade-left">Caso possua interesse e tenha a intenção de fechar uma parceria, contrato ou serviço com a gente, entre em contato pelo seguinte e-mail:</p>
-        <div style="margin: 40px 0;"><a href="mailto:einstein.coding@outlook.com" class="btn" style="background-color: #004aad; color: white; padding: 20px 40px; font-size: 1.2rem; text-decoration: none; border-radius: 8px;" data-aos="fade-in">einstein.coding@outlook.com</a></div>
-    </section>
+<!-- Conteúdo -->
+<div class="serv-wrapper">
 
-    <footer class="footer">
-        <p>© 2026 Healthtech Júnior Einstein | Todos direitos reservados</p>
-        <div class="social-links"><a href="https://www.instagram.com/healthtechjr.einstein/" target="_blank"><img src="{% static 'imgs/instagram.svg' %}" alt="Instagram"></a><a href="https://www.linkedin.com/company/einsteincoding/posts/?feedView=all" target="_blank"><img src="{% static 'imgs/linkedin.svg' %}" alt="LinkedIn"></a> 
+    <div class="servicos-intro" data-aos="fade-up">
+        <span class="eyebrow">O que oferecemos</span>
+        <h2>Soluções em Tecnologia &amp; Saúde</h2>
+        <p>Desenvolvemos produtos e serviços de tecnologia aplicados à saúde, combinando rigor técnico e preço acessível — porque somos uma empresa júnior formada por quem está na vanguarda da Engenharia Biomédica.</p>
+    </div>
+
+    <div class="servicos-grid">
+        <div class="servico-card" data-aos="fade-up" data-aos-delay="0">
+            <h3>Desenvolvimento de Software</h3>
+        </div>
+        <div class="servico-card" data-aos="fade-up" data-aos-delay="100">
+            <h3>Análise &amp; Visualização de Dados</h3>
+        </div>
+        <div class="servico-card" data-aos="fade-up" data-aos-delay="0">
+            <h3>Automação de Processos</h3>
+        </div>
+        <div class="servico-card" data-aos="fade-up" data-aos-delay="200">
+            <h3>Treinamentos &amp; Workshops</h3>
+        </div>
+    </div>
+
+    <div class="contato-cta" data-aos="fade-up">
+        <span class="eyebrow">Vamos conversar?</span>
+        <h2>Fale Conosco</h2>
+        <p>Tem interesse em fechar uma parceria, contratar um serviço ou tirar dúvidas sobre o que podemos fazer pela sua organização? Manda um e-mail para a gente.</p>
+        <a href="mailto:einstein.coding@outlook.com" class="btn-email">✉ einstein.coding@outlook.com</a>
+        <p class="contato-sub">Respondemos em até 2 dias úteis</p>
+    </div>
+
+</div>
+
+<footer class="footer" style="padding:28px 16px; text-align:center;">
+    <p>© 2026 Healthtech Júnior Einstein | Todos direitos reservados</p>
+    <div class="social-links">
+        <a href="https://www.instagram.com/healthtechjr.einstein/" target="_blank"><img src="{% static 'imgs/instagram.svg' %}" alt="Instagram"></a>
+        <a href="https://www.linkedin.com/company/einsteincoding/" target="_blank"><img src="{% static 'imgs/linkedin.svg' %}" alt="LinkedIn"></a>
         <a href="https://github.com/Einstein-Coding-Projetos" target="_blank" aria-label="GitHub">
             <img src="{% static 'imgs/github.svg' %}" alt="GitHub" style="filter: brightness(0) invert(1);"> 
         </a>
-        </div>
+    </div>
+    <p>Endereço: Av. Prof. Francisco Morato, 4293 - Butantã, São Paulo - SP, 05521-100</p>
         <p>Email: einstein.coding@outlook.com</p>
-    </footer>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-    AOS.init({
-        duration: 2500, /* Duração da animação em ms */
-        once: false, /* Anima apenas uma vez */
-        mirror: true, /* Animação repete ao rolar para cima */
-    });
-</script>    
+</footer>    
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ duration: 900, once: false, mirror: true, disable: 'mobile' });</script>
+<script>
+(function () {
+    const navbar-servicos = document.getElementById('desktop-original-header');
+    if (!navbar-servicos) return;
+    let lastScroll = 0;
+    const THRESHOLD = 80;
+    window.addEventListener('scroll', function () {
+        const current = window.scrollY;
+        if (current > 20) { navbar-servicos.classList.add('scrolled'); }
+        else { navbar-servicos.classList.remove('scrolled'); navbar-servicos.classList.remove('hide'); lastScroll = current; return; }
+        if (current > lastScroll && current > THRESHOLD) { navbar-servicos.classList.add('hide'); }
+        else if (current < lastScroll) { navbar-servicos.classList.remove('hide'); }
+        lastScroll = current;
+    }, { passive: true });
+})();
+</script>
 </body>
 </html>
