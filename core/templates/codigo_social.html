@@ -4,28 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Código Social | Healthtech Júnior Einstein</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&family=Teko:wght@300;400;600&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&
+    family=Exo+2:wght@400;500;600;700&
+    family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="shortcut icon" type="image/x-icon" href="{% static 'imgs/HJE2.ico' %}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&
+    family=Exo+2:wght@400;500;600;700&
+    family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 
     <style>
-    body {
-        margin: 0;
-        padding: 0;
-        background-image: url("{% static 'imgs/fundocs.png' %}") !important;
-        background-size: cover !important;
-        background-attachment: fixed !important;
-        background-position: center center !important;
-        background-repeat: no-repeat !important;
-        
+    .codigo-social-hero{
+        height:100vh;
+    
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+    }
+    
+    /* conteúdo acima do overlay */
+    .codigo-social-hero *{
+        position:relative;
+        z-index:2;
     }
 
-    .navbar {
+    .codigo-social-hero h1{
+        font-family:'Teko',sans-serif;
+        font-size:90px;
+        letter-spacing:3px;
+        color:#111;
+    }
+    
+    .codigo-social-hero p{
+        font-size:24px;
+        color:#333;
+    }
+    
+    .navbar-cs {
         background-image: none !important;
         background-color: transparent !important;
     }
@@ -39,10 +68,21 @@
     html {
         scroll-behavior: smooth;
     }
+
+    /* RECOLOCANDO O EFEITO DE HOVER */
+    .stat-card:hover {
+    border-color: #3b82f6 !important; /* Cor azul de destaque */
+    transform: translateY(-5px) !important; /* Sobe um pouquinho */
+    }
+
+    /* ÍCONE GIRA OU CRESCE NO HOVER (OPCIONAL, FICA TOP) */
+    .stat-card:hover .stat-icon {
+    transform: scale(1.1) !important;
+    }
     </style>
 </head>
 
-<body>
+<body class="section-light">
     <style>
         #mobile-header-overlay { display: none !important; }
         #desktop-original-header { display: grid !important; } 
@@ -156,61 +196,179 @@
     </div>
     <div id="mobile-spacer"></div>
 
-    <header id="desktop-original-header" class="navbar">
-        <nav class="navbar-links left">
+    <header id="desktop-original-header" class="navbar-cs">
+        <nav class="navbar-cs-links left">
             <a href="{% url 'home' %}">Healthtech Júnior Einstein</a>
         </nav>
     
-        <div class="navbar-center">
+        <div class="navbar-cs-center">
             <div class="brand" style="cursor: default;">CÓDIGO<br>SOCIAL</div>
         </div>
     
-        <nav class="navbar-links right">
+        <nav class="navbar-cs-links right">
             <a href="#sobre-projeto">Sobre</a>
             <a href="#como-contribuir">Como contribuir</a>
         </nav>
     </header>
     
 
-    <section class="hero" style="height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-        <img src="{% static 'imgs/coracao.png' %}" alt="Coração" class="heart-icon">
-        <p style="font-size: 28px; font-weight: 500; text-transform: none;">Transformando o mundo, um código por vez</p>
+    <section class="codigo-social-hero"
+    style="
+    background: url('{% static "imgs/fundocodigosocial.png" %}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    ">
+
+        <img src="{% static 'imgs/coracao.png' %}" 
+             alt="Coração" 
+             style="width:180px;margin-bottom:20px;">
+    
+        <h1 style="
+            font-family:'Teko',sans-serif;
+            font-size:90px;
+            letter-spacing:3px;
+            text-transform:uppercase;
+        ">
+            Código Social
+        </h1>
+    
+        <p style="
+            font-size:26px;
+            opacity:.85;
+            letter-spacing:3px;
+        ">
+            Transformando o mundo, um código por vez
+        </p>
+    
     </section>
 
-    <section id="sobre-projeto" class="about">
-        <h2 data-aos="fade-in">Sobre o Projeto</h2>
-        <p class="intro-text" data-aos="fade-left">
-            É o braço social da Healthtech Júnior Einstein, voltado ao ensino de programação 
-            para pessoas em situação de vulnerabilidade, com o objetivo de promover inclusão e gerar 
-            novas oportunidades profissionais. 
-        </p>
+    <section id="sobre-projeto" class="section-wrapper">
 
-        <div class="about-columns">
+        <div class="intro-block">
+        
+        <h2>Sobre o Projeto</h2>
+        
+        <p>
+        O Código Social é o braço filantrópico da Healthtech Júnior Einstein.
+        Através dele, oferecemos aulas de programação para jovens em situação de
+        vulnerabilidade socioeconômica, criando oportunidades reais de inserção
+        no mercado de tecnologia.
+        </p>
+        
+        <p>
+        Em parceria com o Ensino Einstein, alunos do ensino médio
+        técnico recebem formação em lógica de programação, Python e desenvolvimento web.
+        </p>
+        
+        </div>
+        
+    </section>
+
+    <div class="stats-grid" data-aos="fade-left">
+
+        <div class="stat-card" style="background-color:#636ce6; color:white;">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+                viewBox="0 0 24 24" fill="none" stroke="#c2c5f5"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
             <div>
+                <div class="stat-value">+60</div>
+                <div class="stat-label">Jovens impactados</div>
+            </div>
+        </div>
+    
+        <div class="stat-card" style="background-color:#636ce6; color:white;">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+                viewBox="0 0 24 24" fill="none" stroke="#c2c5f5"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                </svg>
+            </div>
+            <div>
+                <div class="stat-value">10</div>
+                <div class="stat-label">Voluntários</div>
+            </div>
+        </div>
+    
+        <div class="stat-card" style="background-color:#636ce6; color:white;">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="28"
+                viewBox="0 0 24 24" fill="none" stroke="#c2c5f5"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                </svg>
+            </div>
+            <div>
+                <div class="stat-value">30</div>
+                <div class="stat-label">Horas do curso semestral</div>
+            </div>
+        </div>
+    
+        <div class="stat-card" style="background-color:#636ce6; color:white;">
+            <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="28"
+                viewBox="0 0 24 24" fill="none" stroke="#c2c5f5"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2
+                    -1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="stat-value">3</div>
+                <div class="stat-label">Comunidades parceiras: Ensino Einstein, ETIM e PECP</div>
+            </div>
+        </div>
+    
+    </div>
+
+    <section class="mvv-section">
+
+        <span class="mvv-label" data-aos="fade-up">Propósito do Projeto</span>
+        <h2 class="mvv-title" data-aos="fade-up">Missão, Visão & Valores</h2>
+        
+        <div class="about-columns">
+        
+            <div class="mvv-card">
                 <div class="about-title">
                     <h3 data-aos="fade-up">Missão</h3>
-                    <img src="{% static 'imgs/missao.png' %}" alt="Missão" data-aos="fade-right">
                 </div>
-                <p data-aos="fade-left">Oferecer educação tecnológica de qualidade para quem mais precisa, 
-                reduzindo o abismo digital na nossa sociedade. Em uma parceria com o Ensino EINSTEIN, 
-                serão ministradas aulas de programação para alunos do ensino médio técnico (ETIM) 
-                da instituição.</p>
+        
+                <p data-aos="fade-left">
+                Oferecer educação tecnológica de qualidade para quem mais precisa, 
+                reduzindo o abismo digital na nossa sociedade. Em uma parceria com o 
+                Ensino EINSTEIN, serão ministradas aulas de programação para alunos 
+                do ensino médio técnico (ETIM) da instituição.
+                </p>
             </div>
-
-            <div>
+        
+        
+            <div class="mvv-card">
                 <div class="about-title">
                     <h3 data-aos="fade-up">Visão</h3>
-                    <img src="{% static 'imgs/visao.png' %}" alt="Visão">
                 </div>
-                <p data-aos="fade-left">Ser um projeto modelo de ensino voluntário de programação, 
-                formando jovens capazes de criar suas próprias soluções.</p>
+        
+                <p data-aos="fade-left">
+                Ser um projeto modelo de ensino voluntário de programação, 
+                formando jovens capazes de criar suas próprias soluções.
+                </p>
             </div>
-
-            <div>
+        
+        
+            <div class="mvv-card">
                 <div class="about-title">
                     <h3 data-aos="fade-up">Valores</h3>
-                    <img src="{% static 'imgs/valores.png' %}" alt="Valores" data-aos="fade-right">
                 </div>
+        
                 <ul>
                     <li data-aos="fade-left">Empatia</li>
                     <li data-aos="fade-left">Inclusão</li>
@@ -218,8 +376,61 @@
                     <li data-aos="fade-left">Voluntariado</li>
                 </ul>
             </div>
+        
         </div>
+        
     </section>
+
+    <div class="container">
+        <div class="codigoSocialCarousel-intro" data-aos="fade-down">
+
+            <h2>Ensinando e Aprendendo</h2>
+        
+            <p>
+                Nas aulas do Código Social, tecnologia e colaboração caminham juntas.
+                Aqui, compartilhamos alguns momentos em que nossos membros ensinam programação e, ao mesmo tempo, aprendem com os estudantes — fortalecendo o acesso ao conhecimento e ao pensamento computacional.
+            </p>
+        
+        </div>
+
+        <div id="codigoSocialCarousel" class="carousel slide" data-ride="carousel">
+        
+        <div class="carousel-inner">
+        
+        {% for foto in fotos %}
+        
+        {% if forloop.counter0|divisibleby:3 %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+        <div class="row justify-content-center">
+        {% endif %}
+        
+        <div class="col-12 col-md-4 d-flex justify-content-center">
+
+        <div class="codigo-social-card">
+        <img src="{{ foto.foto.url }}" class="codigo-social-img img-fluid">
+        </div>
+        
+        </div>
+        
+        {% if forloop.counter|divisibleby:3 or forloop.last %}
+        </div>
+        </div>
+        {% endif %}
+        
+        {% endfor %}
+        
+        </div>
+        
+        <a class="carousel-control-prev" href="#codigoSocialCarousel" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        </a>
+        
+        <a class="carousel-control-next" href="#codigoSocialCarousel" role="button" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        </a>
+        
+        </div>
+    </div>
 
     <section id="como-contribuir" class="about home-section" style="padding-top: 0;">
         <div class="contribuicao-columns" style="grid-template-columns: 1fr;">
@@ -254,7 +465,7 @@
     </section>
 
 
-    <footer class="footer">
+    <div class="cs-footer section-dark" style="padding:28px 16px; text-align:center;">
         <p>© 2026 Healthtech Júnior Einstein | Todos direitos reservados</p>
         <div class="social-links">
             <a href="https://www.instagram.com/healthtechjr.einstein/" target="_blank"><img src="{% static 'imgs/instagram.svg' %}" alt="Instagram"></a>
@@ -277,5 +488,7 @@
     });
     </script>
 
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

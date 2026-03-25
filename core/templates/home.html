@@ -3,129 +3,79 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Healthtech Júnior Einstein</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Júnior Einstein</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&family=Teko:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="shortcut icon" type="image/x-icon" href="{% static 'imgs/HJE2.ico' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'imgs/logoHJEclaro.png' %}">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <style>
-        /* CSS ORIGINAL DA PÁGINA (MANTIDO) */
-        .home-section {
-            padding: 60px 20px;
-            text-align: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            margin-bottom: 40px; 
-        }
-        .btn-outline {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 25px;
-            border: 2px solid #ffffff;
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-        .btn-outline:hover {
-            background-color: #ffffff;
-            color: #4169e1;
-        }
-        .cards-grid, .news-grid {
-            margin-top: 30px;
-        }
-
-        /* ===================== NOVA VACINA MOBILE (ESTÉTICA VIDRO) ===================== */
-        #mobile-header-overlay { display: none !important; }
-        #desktop-original-header { display: grid !important; } 
-        #mobile-spacer { display: none; height: 80px; }
-
-        @media screen and (max-width: 950px) {
-            /* 1. Troca de Header */
-            #desktop-original-header { display: none !important; }
-            
-            /* 2. Header Mobile (AGORA COM FUNDO IGUAL ÀS CAIXAS) */
-            #mobile-header-overlay { 
-                display: flex !important; flex-direction: column; width: 100%;
-                position: fixed; top: 0; left: 0; z-index: 9999999;
-                
-                /* Fundo transparente (vidro) */
-                background: rgba(255, 255, 255, 0.05) !important; 
-                backdrop-filter: blur(15px) !important;
-                -webkit-backdrop-filter: blur(15px);
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-                box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            }
-            #mobile-spacer { display: block; }
-
-            /* 3. Correção de Layout Mobile */
-            .about, .home-section, .card, .news-card, .project-card, .glass, section {
-                padding: 25px 20px !important; 
-                margin-left: 15px !important; margin-right: 15px !important;
-                width: auto !important; max-width: 100% !important; 
-                box-sizing: border-box !important; border-radius: 12px !important;
-            }
-            
-            .cards-grid, .news-grid, .projects-grid {
-                display: flex !important;
-                flex-direction: column !important;
-                gap: 25px !important;
-            }
-            
-            h1, .hero h1 { font-size: 3.5rem !important; line-height: 1.1; } 
-            h2 { font-size: 2.2rem !important; }
-
-            /* 4. Estilos do Topo Mobile */
-            .mob-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 25px; height: 80px; }
-            
-            .mob-logo { 
-                display: flex; align-items: center; 
-                gap: 1px; /* <--- AJUSTADO AQUI: Reduzido de 12px para 5px */
-                font-family: 'Teko', sans-serif; font-size: 32px; color: #fff; 
-                text-decoration: none; text-transform: uppercase; letter-spacing: 2px; 
-            }
-            
-            .mob-logo img { 
-                height: 65px; 
-                width: auto; 
-                filter: drop-shadow(0 2px 2px rgba(0,0,0,0.3)); 
-            }
-
-            .mob-btn { width: 30px; height: 22px; display: flex; flex-direction: column; justify-content: space-between; background: none; border: none; padding: 0; cursor: pointer; }
-            .mob-btn span { display: block; width: 100%; height: 3px; background: #fff; border-radius: 4px; transition: 0.3s; }
-            
-            /* 5. Menu Aberto (Também transparente igual às caixas) */
-            .mob-links { 
-                background: rgba(255, 255, 255, 0.05); /* Mesmo fundo transparente */
-                backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-                width: 100%; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-in-out; 
-                border-bottom: 1px solid rgba(255,255,255,0.1);
-            }
-            .mob-links.open { max-height: 100vh; overflow-y: auto; }
-            .mob-links a { padding: 20px 0; text-align: center; color: #fff; display: block; font-family: 'Teko', sans-serif; font-size: 24px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.05); }
-            
-            /* Animação X */
-            .mob-btn.active span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); } 
-            .mob-btn.active span:nth-child(2) { opacity: 0; } 
-            .mob-btn.active span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
+    <style>
+        /* =========================
+        IMPACTO SOCIAL RESPONSIVO
+     ========================= */
+     
+     .impacto-container {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: 60px;
+         align-items: center;
+     }
+     
+     /* MOBILE */
+     @media (max-width: 768px) {
+         .impacto-container {
+             grid-template-columns: 1fr;
+             gap: 40px;
+             text-align: center;
+         }
+     
+         .impacto-container h2,
+         .impacto-container .intro-text {
+             text-align: center !important;
+         }
+     
+         .impacto-container .btn-corporate {
+             margin: 0 auto;
+         }
+     }
+
+     /* RECOLOCANDO O EFEITO DE HOVER */
+    .stat-card:hover {
+    border-color: #3b82f6 !important; /* Cor azul de destaque */
+    transform: translateY(-5px) !important; /* Sobe um pouquinho */
+    background: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    /* ÍCONE GIRA OU CRESCE NO HOVER (OPCIONAL, FICA TOP) */
+    .stat-card:hover .stat-icon {
+    transform: scale(1.1) !important;
+    }
+    </style>
+
+    <!-- MOBILE HEADER -->
     <div id="mobile-header-overlay">
         <div class="mob-top">
             <a href="/" class="mob-logo">
-                <img src="{% static 'imgs/HJE.png' %}" alt="Logo"> 
+                <img src="{% static 'imgs/logoHJEclaro.png' %}" alt="Logo HJE">
+                <span>HJE</span>
             </a>
-            <button class="mob-btn" onclick="this.classList.toggle('active'); document.getElementById('mobMenuOverlay').classList.toggle('open');">
+
+            <button class="mob-btn"
+            onclick="this.classList.toggle('active'); document.getElementById('mobMenuOverlay').classList.toggle('open');">
                 <span></span><span></span><span></span>
             </button>
         </div>
+
         <nav class="mob-links" id="mobMenuOverlay">
             <a href="/">Início</a>
             <a href="/sobre-nos/">Sobre nós</a>
@@ -137,183 +87,289 @@
             <a href="/gestao/">Gestão</a>
         </nav>
     </div>
+
     <div id="mobile-spacer"></div>
 
     <header id="desktop-original-header" class="navbar">
+
         <nav class="navbar-links left">
-            <a href="/sobre-nos/">Sobre nós</a>
-            <a href="/projetos/">Nossos Projetos</a>
-            <a href="/servicos/">Nossos Serviços</a>
+            <a href="/sobre-nos/">Quem somos</a>
+            <a href="/projetos/">Projetos</a>
+            <a href="/servicos/">Serviços</a>
         </nav>
+
         <div class="navbar-center">
-            <a href="/" class="brand">HEALTHTECH JÚNIOR<br>EINSTEIN</a> 
+            <a href="/" class="brand">
+                HEALTHTECH JÚNIOR<br>EINSTEIN
+            </a>
         </div>
+
         <nav class="navbar-links right">
             <a href="/codigo-social/">Código Social</a>
             <a href="/noticias/">Notícias</a>
-            <a href="/loja/">Loja</a> <a href="/gestao/">Gestão</a>
+            <a href="/gestao/">Gestão</a>
+            <a href="/loja/">Loja</a>
         </nav>
+
     </header>
 
-    <section class="hero hero-watermark" style="height: 60vh; margin-bottom: 40px;">
-        <h1  data-aos="fade-down">Healthtech Júnior Einstein </h1> 
-        <p  data-aos="fade-up">Onde o código encontra o cuidado</p>
+    <!-- HERO SECTION - Fundo com imagem einstein.jpg -->
+    <section class="hero section-dark">
+        <div class="hero-bg" style="background-image: url('{% static 'imgs/einstein.jpg' %}');"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <img src="{% static 'imgs/logoHJEclaro.png' %}" alt="Logo HJE" class="hero-logo" data-aos="fade-in">
+            <h1 data-aos="fade-up" data-aos-delay="200">Healthcare Júnior<br>Einstein</h1>
+            <p data-aos="fade-up" data-aos-delay="400">Onde o código encontra o cuidado</p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
     </section>
 
-    <section class="about home-section" >
-        <h2 data-aos="fade-in">Quem Somos</h2>
-        <p class="intro-text"  data-aos="fade-left">
-            Somos a primeira Empresa Júnior de Engenharia Biomédica focada exclusivamente em desenvolvimento de software e soluções digitais.
-            Nascemos para preencher uma lacuna no mercado, unindo a expertise clínica com a programação de alto nível.
-        </p>
-        <p class="intro-text"  data-aos="fade-left">
-            Seja você um estudante buscando evolução técnica ou um parceiro buscando inovação, a HJE é o lugar onde a tecnologia encontra o propósito.
-        </p>
-        <a href="/sobre-nos/" class="btn-outline"  data-aos="fade-up">Conheça nossa História</a>
+    <!-- QUEM SOMOS - Fundo branco -->
+    <section id="quem-somos" class="section-light">
+        <div class="home-section">
+            <h2 data-aos="fade-in">Quem Somos</h2>
+            <p class="intro-text" data-aos="fade-up" data-aos-delay="100">
+                Somos a primeira Empresa Júnior de Engenharia Biomédica focada exclusivamente em desenvolvimento de software e soluções digitais.
+                Nascemos para preencher uma lacuna no mercado, unindo a expertise clínica com a programação de alto nível.
+            </p>
+            <p class="intro-text" data-aos="fade-up" data-aos-delay="200">
+                Seja você um estudante buscando evolução técnica ou um parceiro buscando inovação, a HJE é o lugar onde a tecnologia encontra o propósito.
+            </p>
+            <div style="text-align: center; margin-top: 30px;" data-aos="fade-up" data-aos-delay="300">
+                <a href="/sobre-nos/" class="btn-corporate">Conheça nossa História</a>
+            </div>
+        </div>
     </section>
 
-    <section class="about home-section">
-        <h2  data-aos="fade-in">O Que Desenvolvemos</h2>
-        <p style="margin-bottom: 20px;"  data-aos="fade-left">Confira algumas das soluções que nossa equipe já colocou em prática.</p>
-        
-        <div class="bento-grid">
-            {% for project in recent_projects %}
-            <div class="bento-card {% if forloop.first %}destaque{% endif %}" data-aos="fade-up">
-        
-                {% if project.image %}
-                    <div class="bento-bg" style="background-image: url('{{ project.image.url }}');"></div>
-                {% endif %}
-        
-                <div class="bento-content">
-                    <h3>{{ project.title }}</h3>
-                    <p>
-                        {% if forloop.first %}
-                            {{ project.summary|truncatechars:180 }}
-                        {% else %}
-                            {{ project.summary|truncatechars:60 }}
-                         {% endif %}
-                    </p>
-                    {% if project.link %}
-                        <a href="{{ project.link }}" target="_blank" class="btn-arrow" style="text-decoration: none;">
-                            Acessar Link →
-                        </a>
-                    {% else %}
-                        <a href="{% url 'projetos' %}" class="btn-arrow" style="text-decoration: none;">
-                            Ver Detalhes →
-                        </a>
+    <section class="section-navy">
+        <div class="home-section">
+            <h2 data-aos="fade-in">O Que Desenvolvemos</h2>
+            <p style="margin-bottom: 20px;"  data-aos="fade-left">Confira algumas das soluções que nossa equipe já colocou em prática.</p>
+            
+            <div class="bento-grid">
+                {% for project in recent_projects %}
+                <div class="bento-card {% if forloop.first %}destaque{% endif %}" data-aos="fade-up">
+            
+                    {% if project.image %}
+                        <div class="bento-bg" style="background-image: url('{{ project.image.url }}');"></div>
                     {% endif %}
+            
+                    <div class="bento-content">
+                        <h3>{{ project.title }}</h3>
+                        <p>
+                            {% if forloop.first %}
+                                {{ project.summary|truncatechars:180 }}
+                            {% else %}
+                                {{ project.summary|truncatechars:60 }}
+                            {% endif %}
+                        </p>
+                        {% if project.link %}
+                            <a href="{{ project.link }}" target="_blank" class="btn-arrow" style="text-decoration: none;">
+                                Acessar Link →
+                            </a>
+                        {% else %}
+                            <a href="{% url 'projetos' %}" class="btn-arrow" style="text-decoration: none;">
+                                Ver Detalhes →
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% empty %}
+                    <p data-aos="fade-in">Nossa equipe está trabalhando em novidades incríveis.</p>
+                {% endfor %}
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;" data-aos="fade-up">
+                <a href="/projetos/" class="btn-corporate">Ver Todos as Projetos</a>
+            </div>
+        </section>
+
+    <!-- IMPACTO SOCIAL - Fundo escuro/preto -->
+    <section class="section-dark">
+        <div class="home-section">
+            <div class="impacto-container">
+                <div data-aos="fade-right">
+                    <h2 style="text-align: left;">Nosso Impacto Social</h2>
+                    <p class="intro-text" style="text-align: left; margin-left: 0;">
+                        Não somos apenas código. Através do <strong>Código Social</strong>, levamos o ensino de programação para jovens em vulnerabilidade, 
+                        acreditando que a tecnologia é a maior ferramenta de ascensão social do século XXI.
+                    </p>
+                    <div style="margin-top: 30px;">
+                        <a href="/codigo-social/" class="btn-corporate">Conheça o Código Social</a>
+                    </div>
+                </div>
+                <div class="stats-grid" data-aos="fade-left">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value">+60</div>
+                            <div class="stat-label">Jovens impactados</div>
+                        </div>
+                    </div>
+                        <div class="stat-card">
+                    
+                            <div class="stat-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28"
+                                viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                    
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                    
+                                </svg>
+                            </div>
+                    
+                            <div>
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">Voluntários</div>
+                            </div>
+                        </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value">30</div>
+                            <div class="stat-label">Horas do curso semestral</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        </div>
+                        <div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">
+                                Comunidades parceiras:<br>
+                                Ensino Einstein, ETIM e PECP
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            {% empty %}
-                <p data-aos="fade-in">Nossa equipe está trabalhando em novidades incríveis.</p>
-            {% endfor %}
         </div>
-        
-        <a href="/projetos/" class="btn-outline" data-aos="fade-up">Ver Todos os Projetos</a>
     </section>
 
-    <section class="about home-section">
-        <h2  data-aos="fade-in">Nosso Impacto Social</h2>
-        <p class="intro-text"  data-aos="fade-left">
-            Não somos apenas código. Através do <strong>Código Social</strong>, levamos o ensino de programação para jovens em vulnerabilidade, 
-            acreditando que a tecnologia é a maior ferramenta de ascensão social do século XXI.
-        </p>
-        <a href="/codigo-social/" class="btn-outline" data-aos="fade-up">Conheça o Código Social</a>
-    </section>
-
-    <section class="about home-section">
-        <h2 style="font-size: 2.5rem; margin-bottom: 20px;"  data-aos="fade-in">Últimas Notícias</h2>
-        
-        <div class="news-grid">
-            {% for news in featured_news %}
-                <div class="news-card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+    <!-- ÚLTIMAS NOTÍCIAS - Fundo branco -->
+    <section class="section-light">
+        <div class="home-section">
+            <h2 data-aos="fade-in">Últimas Notícias</h2>
+            <p class="intro-text" data-aos="fade-up">Acompanhe as novidades e conquistas da nossa equipe.</p>
+            
+            <div class="news-grid">
+                {% for news in featured_news %}
+                <article class="news-card" data-aos="fade-up" data-aos-delay="{{ forloop.counter0 }}00">
                     {% if news.image %}
-                        <img src="{{ news.image.url }}" alt="{{ news.title }}" style="width: 100%; border-radius: 5px; margin-bottom: 15px;">
-                    {% endif %}
-
-                    <h3 style="color: #ffffff;">{{ news.title }}</h3>
-                    <p>{{ news.summary|truncatechars:120 }}</p>
-
-                    <a href="/noticias/{{ news.id }}/" class="read-more" style="color: #ffffff; font-weight: bold; margin-top: 10px; display: block; text-decoration: underline;">
-                        Ler mais
-                    </a>
-                </div>
-            {% empty %}
-                <p>Nenhuma notícia em destaque no momento.</p>
-            {% endfor %}
-        </div>
-
-        <div style="margin-top: 30px;">
-            <p class="intro-text"  data-aos="fade-left">
-                Quer ver tudo o que está acontecendo? 
-                <a href="/noticias/" style="color: #ffffff; text-decoration: underline;">Acesse todas as notícias</a>.
-            </p>
-        </div>
-    </section>
-
-    <section id="processo-seletivo" class="about home-section">
-        <h2  data-aos="fade-in">Faça Parte do Time</h2>
-        <p class="intro-text"  data-aos="fade-left">
-            Quer colocar a mão na massa em projetos reais ou liderar iniciativas de Marketing e RH?
-            Acompanhe nossos processos seletivos.
-        </p>
-
-        <div class="cards-grid">
-            {% for card in healthcare_cards %}
-                <div class="card" style="background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); padding: 30px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.3);">
-    
-                    <h3 style="color: #ffffff; font-family: 'Teko', sans-serif; font-size: 1.8rem;">{{ card.title }}</h3>
-                    <p style="margin: 15px 0;">{{ card.description }}</p>
-    
-                    {% if card.status == 'aberto' and card.form_link %}
-                        <a href="{{ card.form_link }}" target="_blank" class="btn" style="background-color: #ffffff; color: #00A859; padding: 10px 20px; border-radius: 5px; text-decoration: none; display: inline-block; margin-top: 10px; font-weight: bold;">
-                            Inscreva-se Agora
-                        </a>
-                    {% else %}
-                        <div class="status" style="margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 5px; display: inline-block;">
-                            <span style="color: #aaa;">Status: Fechado</span><br>
-                            {% if card.opening_date %}
-                                <span style="color: #ffffff; font-weight: bold;">Próxima abertura: {{ card.opening_date }}</span>
-                            {% endif %}
+                        <div style="overflow: hidden;">
+                            <img src="{{ news.image.url }}" alt="{{ news.title }}">
                         </div>
                     {% endif %}
-    
-                </div>
-            {% empty %}
-                <p>Nenhum processo seletivo visível no momento.</p>
-            {% endfor %}
+                    <div class="news-card-content">
+                        <div class="date">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                            {{ news.date|date:"d M Y" }}
+                        </div>
+                        <h3>{{ news.title }}</h3>
+                        <p>{{ news.summary|truncatechars:120 }}</p>
+                        <a href="/noticias/{{ news.id }}/" class="read-more">Ler mais →</a>
+                    </div>
+                </article>
+                {% empty %}
+                    <p style="text-align: center; grid-column: 1/-1;">Nenhuma notícia em destaque no momento.</p>
+                {% endfor %}
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;" data-aos="fade-up">
+                <a href="/noticias/" class="btn-corporate">Ver Todas as Notícias</a>
+            </div>
         </div>
     </section>
 
-     <footer class="footer">
-        <p>© 2026 Healthtech Júnior Einstein | Todos direitos reservados</p>
-    
-        <div class="social-links">
-            <a href="https://www.instagram.com/healthtechjr.einstein/" target="_blank" aria-label="Instagram">
-                <img src="{% static 'imgs/instagram.svg' %}" alt="Instagram">
-            </a>
-    
-            <a href="https://www.linkedin.com/company/einsteincoding/posts/?feedView=all" target="_blank" aria-label="LinkedIn">
-                <img src="{% static 'imgs/linkedin.svg' %}" alt="LinkedIn">
-            </a>
+    <section class="eventos-home section-navy">
 
+        <div class="container">
+    
+            <h1 class="section-title" data-aos="fade-up">
+                Eventos da HJE
+            </h1>
+            <p class="intro-text" data-aos="fade-up">Acompanhe os eventos de atualização desenvolvidos pela nossa equipe e as novidades por vir.</p>
+    
+            <div class="bento-grid">
+    
+                {% for evento in eventos %}
+    
+                {% if evento.link %}
+                <a href="{{ evento.link }}" target="_blank" class="bento-card-link">
+                {% endif %}
+    
+                    <div class="bento-card {% if forloop.first %}destaque{% endif %}" data-aos="fade-up">
+    
+                        {% if evento.image %}
+                            <div class="bento-bg" style="background-image: url('{{ evento.image.url }}');"></div>
+                        {% endif %}
+    
+                        <div class="bento-content">
+    
+                            <h3>{{ evento.title }}</h3>
+    
+                            <p class="{% if forloop.first %}resumo-destaque{% endif %}">
+                                {{ evento.summary }}
+                            </p>
+    
+                            {% if evento.link %}
+                                <span class="btn-arrow">
+                                    Acessar evento →
+                                </span>
+                            {% endif %}
+    
+                        </div>
+    
+                    </div>
+    
+                {% if evento.link %}
+                </a>
+                {% endif %}
+    
+                {% empty %}
+                    <p data-aos="fade-in">Nenhum evento disponível.</p>
+                {% endfor %}
+    
+            </div>
+    
+        </div>
+    
+    </section>
+
+    <footer class="footer" style="padding:28px 16px; text-align:center;">
+        <p>© 2026 Healthtech Júnior Einstein | Todos direitos reservados</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/healthtechjr.einstein/" target="_blank"><img src="{% static 'imgs/instagram.svg' %}" alt="Instagram"></a>
+            <a href="https://www.linkedin.com/company/einsteincoding/" target="_blank"><img src="{% static 'imgs/linkedin.svg' %}" alt="LinkedIn"></a>
             <a href="https://github.com/Einstein-Coding-Projetos" target="_blank" aria-label="GitHub">
                 <img src="{% static 'imgs/github.svg' %}" alt="GitHub" style="filter: brightness(0) invert(1);"> 
             </a>
         </div>
-
         <p>Endereço: Av. Prof. Francisco Morato, 4293 - Butantã, São Paulo - SP, 05521-100</p>
             <p>Email: einstein.coding@outlook.com</p>
     </footer>    
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-    AOS.init({
-        duration: 2500, /* Duração da animação em ms */
-        once: false,  /* Animação ocorre apenas uma vez ao rolar */
-        mirror: true, /* Animação repete ao rolar para cima */
-        disable: 'mobile' /* Desabilita animações em dispositivos móveis */
-    });
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
     </script>
 
 </body>

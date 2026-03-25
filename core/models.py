@@ -1,4 +1,5 @@
 from django.db import models
+from PIL import Image, ImageOps
 
 class News(models.Model):
     title = models.CharField("Título", max_length=200)
@@ -126,7 +127,13 @@ class HealthcareJuniorCard(models.Model):
 class Product(models.Model):
     title = models.CharField("Nome do produto", max_length=120)
     description = models.TextField("Descrição")
-    price = models.DecimalField("Preço", max_digits=8, decimal_places=2)
+    price = models.DecimalField(
+        "Preço",
+        max_digits=8,
+        decimal_places=2,
+        blank=True,   
+        null=True     
+    )
     
     image = models.ImageField(
         "Imagem do produto",
@@ -152,3 +159,89 @@ class Product(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class TeamMember(models.Model):
+
+    name = models.CharField(max_length=100)
+    role = models.CharField(max_length=100)
+    photo = models.ImageField(upload_to='team/', blank=True, null=True)
+
+    linkedin = models.URLField(blank=True, null=True)
+    github = models.URLField(blank=True, null=True)
+
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order']
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+
+        super().save(*args, **kwargs)
+        if self.photo:
+            img = Image.open(self.photo.path)
+            
+            # Corrige orientação baseada no EXIF
+            img = ImageOps.exif_transpose(img)
+
+            width, height = img.size
+
+            min_dim = min(width, height)
+
+            left = (width - min_dim) / 2
+            top = (height - min_dim) / 2
+            right = (width + min_dim) / 2
+            bottom = (height + min_dim) / 2
+
+            img = img.crop((left, top, right, bottom))
+
+            img = img.resize((200,200), Image.LANCZOS)
+
+            img.save(self.photo.path)
+        
+class Eventos(models.Model):
+    title = models.CharField("Título", max_length=200)
+    summary = models.TextField("Resumo", max_length=550)
+    image = models.ImageField("Imagem", upload_to='projects/', blank=True, null=True)
+    link = models.URLField("Link do site do Evento", blank=True, null=True)
+    created_at = models.DateTimeField("Data de criação", auto_now_add=True)
+    is_active = models.BooleanField("Ativo", default=True)
+    is_featured = models.BooleanField("Destaque na Home", default=False)
+
+    class Meta:
+        verbose_name = "Evento"
+        verbose_name_plural = "Eventos"
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return self.title
+
+class CodigoSocialFoto(models.Model):
+
+    foto = models.ImageField(upload_to='codigo_social/')
+    legenda = models.CharField(max_length=200, blank=True)
+
+    ordem = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['ordem']
+
+    def __str__(self):
+        return self.legenda or "Foto Código Social"
+
+    def save(self, *args, **kwargs):
+
+        super().save(*args, **kwargs)
+
+        if self.foto:
+            img = Image.open(self.foto.path)
+
+            # corrige rotação automática (EXIF de celular)
+            img = ImageOps.exif_transpose(img)
+
+            img.thumbnail((1600,1600), Image.LANCZOS)
+
+            img.save(self.foto.path, quality=90)
